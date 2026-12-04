@@ -153,16 +153,38 @@ class Simpleshot_Admin {
 
 			<h2><?php echo esc_html__('API access', 'simpleshot'); ?></h2>
 			<p>
-				<?php echo esc_html__('Use this API key in the Simple Shot desktop app. Site URL:', 'simpleshot'); ?>
-				<code><?php echo esc_html($site_url); ?></code><br />
-				<?php echo esc_html__('API endpoint:', 'simpleshot'); ?>
-				<code><?php echo esc_html($api_endpoint); ?></code>
+				GitHub:
+				<a href="https://github.com/prybytkow/simple-shot" target="_blank" rel="noopener noreferrer">Simple Shot app</a><br />
+				GitHub:
+				<a href="https://github.com/prybytkow/simpleshot-woocommerce" target="_blank" rel="noopener noreferrer">WooCommerce plugin source</a>
 			</p>
 			<table class="form-table" role="presentation">
 				<tr>
+					<th scope="row"><?php echo esc_html__('Site URL', 'simpleshot'); ?></th>
+					<td>
+						<input type="text" id="simpleshot-site-url" class="large-text code" readonly value="<?php echo esc_attr($site_url); ?>" />
+						<p style="margin-top:8px;">
+							<button type="button" class="button button-secondary simpleshot-copy" data-target="simpleshot-site-url"><?php echo esc_html__('Copy URL', 'simpleshot'); ?></button>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php echo esc_html__('API endpoint', 'simpleshot'); ?></th>
+					<td>
+						<input type="text" id="simpleshot-api-endpoint" class="large-text code" readonly value="<?php echo esc_attr($api_endpoint); ?>" />
+						<p style="margin-top:8px;">
+							<button type="button" class="button button-secondary simpleshot-copy" data-target="simpleshot-api-endpoint"><?php echo esc_html__('Copy URL', 'simpleshot'); ?></button>
+						</p>
+						<p class="description"><?php echo esc_html__('Paste this URL into the Simple Shot desktop app.', 'simpleshot'); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php echo esc_html__('API key', 'simpleshot'); ?></th>
 					<td>
-						<input type="text" class="large-text code" readonly value="<?php echo esc_attr($api_key); ?>" onclick="this.select();" />
+						<input type="text" id="simpleshot-api-key" class="large-text code" readonly value="<?php echo esc_attr($api_key); ?>" onclick="this.select();" />
+						<p style="margin-top:8px;">
+							<button type="button" class="button button-secondary simpleshot-copy" data-target="simpleshot-api-key"><?php echo esc_html__('Copy key', 'simpleshot'); ?></button>
+						</p>
 						<p class="description"><?php echo esc_html__('Send as Authorization: Bearer <key>. This is a plugin key, not a WordPress application password.', 'simpleshot'); ?></p>
 						<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin-top:8px;">
 							<input type="hidden" name="action" value="simpleshot_regenerate_key" />
@@ -173,6 +195,27 @@ class Simpleshot_Admin {
 				</tr>
 			</table>
 		</div>
+		<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			document.querySelectorAll('.simpleshot-copy').forEach(function(button) {
+				button.addEventListener('click', function() {
+					var input = document.getElementById(button.getAttribute('data-target'));
+					if (!input) {
+						return;
+					}
+
+					input.select();
+					input.setSelectionRange(0, 99999);
+
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(input.value);
+					} else {
+						document.execCommand('copy');
+					}
+				});
+			});
+		});
+		</script>
 		<?php
 	}
 }

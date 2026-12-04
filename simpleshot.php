@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Simple Shot
- * Plugin URI:        https://github.com/prybytkow/simple-shot
+ * Plugin URI:        https://github.com/prybytkow/simpleshot-woocommerce
  * Description:       Accept product photos from the Simple Shot desktop app and attach them to WooCommerce products.
  * Version:           1.0.0
  * Requires at least: 6.0
